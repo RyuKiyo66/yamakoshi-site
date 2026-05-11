@@ -38,9 +38,9 @@
   </p>
 </section>
 
-<!-- 写真ギャラリー -->
+<!-- 写真ギャラリー（photosシートが設定されていれば自動でDriveの写真に置き換わる） -->
 <section class="gallery">
-  <div class="gallery-grid">
+  <div class="gallery-grid" id="gallery-mount">
 
     <!-- 棚田（大） -->
     <div class="gallery-item span-2">
@@ -285,6 +285,12 @@
   </div>
   <div class="copy">© YAMAKOSHI Community Site</div>
 </footer>
+
+<script src="js/app.js"></script>
+<script>
+  // photosシートにDriveの写真URL/IDが入っていれば、TOPギャラリーを差し替える
+  YK.renderGallery("gallery-mount");
+</script>
 
 </body>
 </html>
