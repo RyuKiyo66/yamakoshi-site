@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地図 ｜ 山古志</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <span class="logo-mark">山</span>山古志<small>YAMAKOSHI</small>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">ホーム</a>
+      <a href="map.html" class="is-active">地図</a>
+      <a href="spots.html">観光</a>
+      <a href="shops.html">お店</a>
+      <a href="stays.html">宿泊</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header">
+  <h1 class="page-title">地図</h1>
+  <p class="page-sub">MAP</p>
+</section>
+
+<section class="page-body">
+  <div class="map-wrap">
+
+    <!-- イラストマップ -->
+    <div>
+      <h2 class="section-heading">山古志マップ</h2>
+      <div class="illust-map">
+        <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" aria-label="山古志地区のイラストマップ">
+          <!-- 背景の山々 -->
+          <path d="M0,120 L80,60 L160,110 L260,40 L360,100 L460,50 L560,110 L680,40 L800,90 L800,200 L0,200 Z"
+                fill="#a3b388" opacity=".6"/>
+          <path d="M0,180 L100,120 L220,170 L340,110 L460,160 L580,110 L700,170 L800,140 L800,260 L0,260 Z"
+                fill="#7d9163" opacity=".7"/>
+
+          <!-- 川（芋川のイメージ） -->
+          <path d="M0,320 Q100,300 200,330 T400,340 T620,320 T800,340"
+                fill="none" stroke="#8ec0d4" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+          <path d="M0,320 Q100,300 200,330 T400,340 T620,320 T800,340"
+                fill="none" stroke="#bcd9e6" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- 道路 -->
+          <path d="M40,460 Q160,400 280,420 T520,380 T780,420"
+                fill="none" stroke="#d6c89a" stroke-width="6" stroke-linecap="round"/>
+          <path d="M40,460 Q160,400 280,420 T520,380 T780,420"
+                fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+
+          <!-- 棚田パターン -->
+          <g opacity=".7">
+            <ellipse cx="120" cy="380" rx="50" ry="14" fill="#9bbf6e" stroke="#6c9544"/>
+            <ellipse cx="130" cy="395" rx="55" ry="14" fill="#a8c97a" stroke="#6c9544"/>
+            <ellipse cx="140" cy="410" rx="60" ry="14" fill="#bcd989" stroke="#6c9544"/>
+          </g>
+          <g opacity=".7">
+            <ellipse cx="640" cy="380" rx="50" ry="14" fill="#9bbf6e" stroke="#6c9544"/>
+            <ellipse cx="650" cy="395" rx="55" ry="14" fill="#a8c97a" stroke="#6c9544"/>
+            <ellipse cx="660" cy="410" rx="60" ry="14" fill="#bcd989" stroke="#6c9544"/>
+          </g>
+
+          <!-- 木々（散らばり） -->
+          <g fill="#5d7351">
+            <circle cx="60" cy="280" r="10"/><circle cx="200" cy="270" r="8"/>
+            <circle cx="380" cy="280" r="9"/><circle cx="540" cy="270" r="8"/>
+            <circle cx="720" cy="280" r="10"/>
+          </g>
+
+          <!-- ピン：観光スポット（赤） -->
+          <g class="pin" data-name="アルパカ牧場">
+            <circle cx="220" cy="170" r="11" fill="#c84b31" stroke="#fff" stroke-width="2"/>
+            <text x="220" y="174" text-anchor="middle" font-size="11" fill="#fff" font-family="serif">観</text>
+            <text x="220" y="148" text-anchor="middle" font-size="11" fill="#3a2b1f"
+                  font-family="'Yu Mincho',serif">アルパカ牧場</text>
+          </g>
+          <g class="pin" data-name="牛の角突き場">
+            <circle cx="430" cy="220" r="11" fill="#c84b31" stroke="#fff" stroke-width="2"/>
+            <text x="430" y="224" text-anchor="middle" font-size="11" fill="#fff" font-family="serif">観</text>
+            <text x="430" y="198" text-anchor="middle" font-size="11" fill="#3a2b1f"
+                  font-family="'Yu Mincho',serif">牛の角突き場</text>
+          </g>
+          <g class="pin" data-name="震災メモリアルパーク">
+            <circle cx="600" cy="180" r="11" fill="#c84b31" stroke="#fff" stroke-width="2"/>
+            <text x="600" y="184" text-anchor="middle" font-size="11" fill="#fff" font-family="serif">観</text>
+            <text x="600" y="158" text-anchor="middle" font-size="11" fill="#3a2b1f"
+                  font-family="'Yu Mincho',serif">メモリアルパーク</text>
+          </g>
+
+          <!-- ピン：お店（オレンジ） -->
+          <g class="pin" data-name="やまこし食堂">
+            <circle cx="320" cy="350" r="11" fill="#e9885b" stroke="#fff" stroke-width="2"/>
+            <text x="320" y="354" text-anchor="middle" font-size="11" fill="#fff" font-family="serif">店</text>
+            <text x="320" y="378" text-anchor="middle" font-size="11" fill="#3a2b1f"
+                  font-family="'Yu Mincho',serif">やまこし食堂</text>
+          </g>
+          <g class="pin" data-name="道の駅 山古志">
+            <circle cx="510" cy="370" r="11" fill="#e9885b" stroke="#fff" stroke-width="2"/>
+            <text x="510" y="374" text-anchor="middle" font-size="11" fill="#fff" font-family="serif">店</text>
+            <text x="510" y="398" text-anchor="middle" font-size="11" fill="#3a2b1f"
+                  font-family="'Yu Mincho',serif">道の駅 山古志</text>
+          </g>
+
+          <!-- ピン：宿泊（青） -->
+          <g class="pin" data-name="古民家の宿 棚田">
+            <circle cx="160" cy="440" r="11" fill="#5e95a8" stroke="#fff" stroke-width="2"/>
+            <text x="160" y="444" text-anchor="middle" font-size="11" fill="#fff" font-family="serif">宿</text>
+            <text x="160" y="464" text-anchor="middle" font-size="11" fill="#3a2b1f"
+                  font-family="'Yu Mincho',serif">古民家の宿 棚田</text>
+          </g>
+          <g class="pin" data-name="山里温泉">
+            <circle cx="700" cy="440" r="11" fill="#5e95a8" stroke="#fff" stroke-width="2"/>
+            <text x="700" y="444" text-anchor="middle" font-size="11" fill="#fff" font-family="serif">宿</text>
+            <text x="700" y="464" text-anchor="middle" font-size="11" fill="#3a2b1f"
+                  font-family="'Yu Mincho',serif">山里温泉</text>
+          </g>
+
+          <!-- 方位 -->
+          <g transform="translate(60,60)">
+            <circle r="16" fill="#fff" stroke="#4a6b3a" stroke-width="1.5"/>
+            <polygon points="0,-12 4,2 0,-2 -4,2" fill="#c84b31"/>
+            <text x="0" y="-20" text-anchor="middle" font-size="11" fill="#4a6b3a" font-family="serif">N</text>
+          </g>
+        </svg>
+
+        <div class="map-legend">
+          <div class="legend-item"><span class="dot" style="background:#c84b31"></span>観光スポット</div>
+          <div class="legend-item"><span class="dot" style="background:#e9885b"></span>お店・施設</div>
+          <div class="legend-item"><span class="dot" style="background:#5e95a8"></span>宿泊施設</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google Maps -->
+    <div>
+      <h2 class="section-heading">Google マップ</h2>
+      <div class="gmap-wrap">
+        <iframe
+          src="https://www.google.com/maps?q=%E5%B1%B1%E5%8F%A4%E5%BF%97%E4%BD%8F%E6%B0%91%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+      <p class="card-meta" style="border:none;margin-top:8px;">
+        ※ 山古志住民センター付近を表示しています。詳細位置は各個別ページをご覧ください。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-logo">山古志</div>
+  <div class="footer-text">新潟県長岡市山古志地域</div>
+  <div class="copy">© YAMAKOSHI Community Site</div>
+</footer>
+
+</body>
+</html>

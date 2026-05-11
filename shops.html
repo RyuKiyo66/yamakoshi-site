@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お店・施設 ｜ 山古志</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <span class="logo-mark">山</span>山古志<small>YAMAKOSHI</small>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">ホーム</a>
+      <a href="map.html">地図</a>
+      <a href="spots.html">観光</a>
+      <a href="shops.html" class="is-active">お店</a>
+      <a href="stays.html">宿泊</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header">
+  <h1 class="page-title">お店・施設</h1>
+  <p class="page-sub">SHOPS &amp; FACILITIES</p>
+</section>
+
+<section class="page-body">
+  <div id="list-mount"></div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-logo">山古志</div>
+  <div class="footer-text">新潟県長岡市山古志地域</div>
+  <div class="copy">© YAMAKOSHI Community Site</div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  YK.renderList("shops", "list-mount");
+</script>
+</body>
+</html>
