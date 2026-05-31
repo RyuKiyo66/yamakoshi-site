@@ -134,6 +134,35 @@ img { max-width: 100%; display: block; }
   line-height: 2;
 }
 
+/* HERO背景写真がある場合（renderHeroで.has-bgが付与される） */
+.hero.has-bg {
+  padding: 140px 24px 120px;
+  min-height: 480px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate; /* 重ねるスクリムがこのセクション内で完結する */
+}
+.hero.has-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(20, 28, 18, 0.30) 0%,
+    rgba(20, 28, 18, 0.55) 100%);
+  z-index: -1;
+}
+.hero.has-bg .hero-title       { color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
+.hero.has-bg .hero-title .accent { color: #ffd9a3; }
+.hero.has-bg .hero-sub         { color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 8px rgba(0,0,0,0.4); }
+.hero.has-bg .hero-lead        { color: rgba(255, 255, 255, 0.88); text-shadow: 0 1px 8px rgba(0,0,0,0.45); }
+@media (max-width: 768px) {
+  .hero.has-bg { padding: 96px 20px 80px; min-height: 360px; }
+}
+
 /* ========== 写真ギャラリー（TOP） ========== */
 .gallery {
   max-width: var(--max-width);

@@ -19,13 +19,15 @@
 const SHEET_URLS = {
   spots: "", // 例: "https://docs.google.com/spreadsheets/d/e/XXXXX/pub?gid=0&single=true&output=csv"
   shops: "",
-  stays: ""
+  stays: "",
+  photos: "" // ← TOPページの写真ギャラリー用シートのCSV公開URL
 };
 
 const FALLBACK_URLS = {
-  spots: "sample-data/spots.csv",
-  shops: "sample-data/shops.csv",
-  stays: "sample-data/stays.csv"
+  spots:  "sample-data/spots.csv",
+  shops:  "sample-data/shops.csv",
+  stays:  "sample-data/stays.csv",
+  photos: "sample-data/photos.csv"
 };
 
 const CATEGORY_LABEL = {
@@ -146,9 +148,36 @@ function placeholderSvg(label) {
             opacity="0.9">${safe}</text>
     </svg>`;
 }
+/* Google Drive のURL/ファイルIDを表示用画像URLへ変換
+   - 共有URL: https://drive.google.com/file/d/<ID>/view?usp=sharing
+   - openURL: https://drive.google.com/open?id=<ID>
+   - ファイルIDのみ: 1aB2cD3eF...
+   - 上記以外（http/httpsで始まる直リンク）はそのまま返す
+*/
+function extractDriveId(value) {
+  if (!value) return null;
+  const v = String(value).trim();
+  let m = v.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+  if (m) return m[1];
+  m = v.match(/[?&]id=([a-zA-Z0-9_-]{20,})/);
+  if (m) return m[1];
+  if (/^[a-zA-Z0-9_-]{20,}$/.test(v)) return v;
+  return null;
+}
+function toImageUrl(value, size) {
+  if (!value) return "";
+  const id = extractDriveId(value);
+  if (id) {
+    const w = size || 1200;
+    return `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+  }
+  return value; // すでに直リンクならそのまま
+}
+
 function imageHtml(item) {
-  if (item.image && item.image.trim() !== "") {
-    return `<img src="${item.image}" alt="${(item.name||'').replace(/"/g,'&quot;')}" loading="lazy">`;
+  const src = toImageUrl(item.image);
+  if (src) {
+    return `<img src="${src}" alt="${(item.name||'').replace(/"/g,'&quot;')}" loading="lazy">`;
   }
   return placeholderSvg(item.name || "山古志");
 }
@@ -274,5 +303,75 @@ function truncate(s, n) {
   return s.length > n ? s.slice(0, n) + "…" : s;
 }
 
+/* -------------------------------------------------------------
+   8) TOP写真ギャラリー描画（Google Drive対応）
+   -------------------------------------------------------------
+   photosシートの列：
+     id, image, caption, size
+   - image : Google DriveのファイルID／共有URL／直リンクのいずれでもOK
+   - size  : large(2x2) / wide(2x1) / tall(1x2) / 空欄(1x1)
+             ※省略時は表示位置に応じてデフォルトのレイアウトを適用
+   image列が空のアイテムだけの場合、または読み込み失敗の場合は
+   既存の手描きSVG（index.html内）をそのまま残します（後方互換）。
+   ------------------------------------------------------------- */
+function isHeroRow(item) {
+  return String(item && item.id || "").toLowerCase() === "hero";
+}
+
+/* TOPページのHERO背景画像を設定
+   photosシートに id=hero の行があり、image列に写真URL/IDが入っていれば
+   その画像をHEROセクションの背景に適用します。
+   無ければ何もしない（既存のテキストのみのHEROのまま）。 */
+async function renderHero(mountId) {
+  const mount = document.getElementById(mountId);
+  if (!mount) return;
+  const { items, error } = await loadCategory("photos");
+  if (error || !items || items.length === 0) return;
+  const hero = items.find(isHeroRow);
+  if (!hero) return;
+  const src = toImageUrl(hero.image);
+  if (!src) return;
+  mount.style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
+  mount.classList.add("has-bg");
+}
+
+async function renderGallery(mountId) {
+  const mount = document.getElementById(mountId);
+  if (!mount) return;
+  const { items: all, error } = await loadCategory("photos");
+  if (error || !all || all.length === 0) return;
+
+  // HERO行はギャラリーから除外
+  const items = all.filter(it => !isHeroRow(it));
+  if (items.length === 0) return;
+
+  // 1つでも画像URL/IDが入っていなければ、静的SVGを残す
+  const hasAny = items.some(it => toImageUrl(it.image));
+  if (!hasAny) return;
+
+  // 既定レイアウトパターン（index.htmlの初期構成に合わせる）
+  const defaultLayout = ["span-2", "", "", "span-w", "", "span-w"];
+  const sizeMap = { large: "span-2", wide: "span-w", tall: "span-h", normal: "" };
+
+  const html = items.map((item, i) => {
+    const sizeClass = sizeMap[(item.size || "").toLowerCase()] != null
+                    ? sizeMap[(item.size || "").toLowerCase()]
+                    : defaultLayout[i % defaultLayout.length];
+    const cls = ["gallery-item", sizeClass].filter(Boolean).join(" ");
+    const src = toImageUrl(item.image);
+    const caption = escapeHtml(item.caption || "");
+    const inner = src
+      ? `<img src="${src}" alt="${caption}" loading="lazy">`
+      : placeholderSvg(item.caption || "山古志");
+    return `
+      <div class="${cls}">
+        ${inner}
+        ${caption ? `<span class="caption">${caption}</span>` : ""}
+      </div>`;
+  }).join("");
+
+  mount.innerHTML = html;
+}
+
 /* グローバル公開（各HTMLから呼べるように） */
-window.YK = { renderList, renderDetail, PAGE_TITLE };
+window.YK = { renderList, renderDetail, renderGallery, renderHero, PAGE_TITLE };

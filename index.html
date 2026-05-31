@@ -26,8 +26,8 @@
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
+<!-- HERO（photosシートに id=hero の行があれば背景写真に置き換わる） -->
+<section class="hero" id="hero">
   <p class="hero-sub">NIIGATA · NAGAOKA</p>
   <h1 class="hero-title">山古志<span class="accent">.</span></h1>
   <p class="hero-sub">棚田と錦鯉と闘牛のふるさと</p>
@@ -38,9 +38,9 @@
   </p>
 </section>
 
-<!-- 写真ギャラリー -->
+<!-- 写真ギャラリー（photosシートが設定されていれば自動でDriveの写真に置き換わる） -->
 <section class="gallery">
-  <div class="gallery-grid">
+  <div class="gallery-grid" id="gallery-mount">
 
     <!-- 棚田（大） -->
     <div class="gallery-item span-2">
@@ -285,6 +285,14 @@
   </div>
   <div class="copy">© YAMAKOSHI Community Site</div>
 </footer>
+
+<script src="js/app.js"></script>
+<script>
+  // photosシートに id=hero の行があれば、HERO背景を写真に置き換える
+  YK.renderHero("hero");
+  // photosシートにDriveの写真URL/IDが入っていれば、TOPギャラリーを差し替える
+  YK.renderGallery("gallery-mount");
+</script>
 
 </body>
 </html>
